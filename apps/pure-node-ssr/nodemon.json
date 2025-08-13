@@ -1,0 +1,9 @@
+{
+  "watch": ["src"],
+  "ext": "mts,js,json",
+  "ignore": ["node_modules", "dist", "build"],
+  "exec": "node --import tsx src/index.mts",
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

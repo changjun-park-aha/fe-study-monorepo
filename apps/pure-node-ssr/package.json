@@ -1,0 +1,13 @@
+{
+  "name": "pure-node-ssr",
+  "scripts": {
+    "dev": "nodemon"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^22.15.3",
+    "nodemon": "^3.1.10",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2"
+  }
+}
