@@ -28,6 +28,34 @@ http
 
     const { method, url } = req;
 
+    // Serve React from node_modules
+    if (url === "/react.js" && method === "GET") {
+      const reactPath = path.join(
+        rootPath,
+        "node_modules",
+        "react",
+        "umd",
+        "react.development.js"
+      );
+      const reactContent = await fs.readFile(reactPath, "utf8");
+      res.writeHead(200, { "Content-Type": "application/javascript" });
+      return res.end(reactContent);
+    }
+
+    // Serve React-DOM from node_modules
+    if (url === "/react-dom.js" && method === "GET") {
+      const reactDomPath = path.join(
+        rootPath,
+        "node_modules",
+        "react-dom",
+        "umd",
+        "react-dom.development.js"
+      );
+      const reactDomContent = await fs.readFile(reactDomPath, "utf8");
+      res.writeHead(200, { "Content-Type": "application/javascript" });
+      return res.end(reactDomContent);
+    }
+
     if (url === "/" && method === "GET") {
       res.writeHead(200, { "Content-Type": "text/plain" });
       return res.end("Hello, World!?\n");
@@ -99,42 +127,15 @@ http
         <HtmlTemplate
           initialProps={initialProps}
           clientScript={`
-            // Add React and ReactDOM from CDN
-            (function() {
-              const reactScript = document.createElement('script');
-              reactScript.crossOrigin = 'anonymous';
-              reactScript.src = 'https://unpkg.com/react@18/umd/react.development.js';
-              document.head.appendChild(reactScript);
-              
-              const reactDomScript = document.createElement('script');
-              reactDomScript.crossOrigin = 'anonymous';
-              reactDomScript.src = 'https://unpkg.com/react-dom@18/umd/react-dom.development.js';
-              document.head.appendChild(reactDomScript);
-              
-              // Wait for React to load, then hydrate
+            // Load React and ReactDOM from local server
+            (function() {              
+              // Wait for React to load, then execute transformed client script
               reactDomScript.onload = function() {
                 window.React = window.React || React;
                 window.ReactDOM = window.ReactDOM || ReactDOM;
                 
-                // Define the component
-                window.ServerSideRenderedPage = function(props) {
-                  const [count, setCount] = React.useState(0);
-                  return React.createElement('div', { id: 'root' },
-                    React.createElement('h1', null, 'Server Side Rendered Page'),
-                    React.createElement('p', null, 'message:' + props.message),
-                    React.createElement('button', {
-                      onClick: function() { setCount(count + 1); },
-                      type: 'button'
-                    }, 'Click me! Count: ' + count)
-                  );
-                };
-                
-                // Hydrate the component
-                const initialProps = window.__INITIAL_PROPS__ || { message: 'Hello, React!' };
-                const root = document.getElementById('root');
-                if (root) {
-                  ReactDOM.hydrateRoot(root, React.createElement(window.ServerSideRenderedPage, initialProps));
-                }
+                // Execute the transformed client script
+                ${transformedClientScript}
               };
             })();
           `}

@@ -42,6 +42,8 @@ export default function HtmlTemplate({
             __html: `window.__INITIAL_PROPS__ = ${JSON.stringify(initialProps)};`,
           }}
         />
+        <script src="/react.js"></script>
+        <script src="/react-dom.js"></script>
         {clientScript && (
           <script
             dangerouslySetInnerHTML={{
