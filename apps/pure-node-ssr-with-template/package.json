@@ -1,0 +1,23 @@
+{
+  "name": "pure-node-ssr-with-template",
+  "scripts": {
+    "dev": "nodemon"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/ejs": "^3.1.5",
+    "@types/node": "^22.15.3",
+    "@types/pug": "^2.0.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "nodemon": "^3.1.10",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "pug": "^3.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
