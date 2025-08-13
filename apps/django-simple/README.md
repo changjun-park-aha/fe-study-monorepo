@@ -1,0 +1,1 @@
+apps/django-simple/.venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html
