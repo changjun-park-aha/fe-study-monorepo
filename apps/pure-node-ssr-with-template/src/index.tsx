@@ -4,7 +4,11 @@ import path from "node:path";
 import ejs from "ejs";
 import pug from "pug";
 import React from "react";
-import { renderToStaticMarkup, renderToString } from "react-dom/server";
+import {
+  renderToPipeableStream,
+  renderToStaticMarkup,
+  renderToString,
+} from "react-dom/server";
 import ts from "typescript";
 
 // Cache for transformed scripts to avoid repeated transpilation
@@ -108,6 +112,40 @@ http
       );
       res.writeHead(200, { "Content-Type": "text/html" });
       return res.end(html);
+    }
+
+    if (url === "/react-hydration" && method === "GET") {
+      const { default: App } = await import("../views/App.tsx");
+      const { pipe } = renderToPipeableStream(
+        <html lang="en">
+          <head>
+            <meta charSet="UTF-8" />
+          </head>
+          <body>
+            <div id="app">
+              <App />
+            </div>
+          </body>
+        </html>,
+        {
+          bootstrapModules: [`/static/index.js`], // Load script as modules
+          onShellReady() {
+            res.setHeader("content-type", "text/html");
+            pipe(res);
+          },
+        }
+      );
+
+      return;
+    }
+
+    if (url === "/static/index.js" && method === "GET") {
+      const clientScript = await fs.readFile(
+        path.join(rootPath, "dist", "static", "index.js"),
+        "utf8"
+      );
+      res.writeHead(200, { "Content-Type": "application/javascript" });
+      return res.end(clientScript);
     }
 
     res.writeHead(404, { "Content-Type": "text/plain" });
