@@ -3,16 +3,11 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import ejs from "ejs";
 import pug from "pug";
-import React from "react";
 import {
   renderToPipeableStream,
   renderToStaticMarkup,
   renderToString,
 } from "react-dom/server";
-import ts from "typescript";
-
-// Cache for transformed scripts to avoid repeated transpilation
-const scriptCache = new Map<string, string>();
 
 async function findRootDirectory() {
   let dir = process.cwd();
