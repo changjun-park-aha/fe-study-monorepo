@@ -119,7 +119,38 @@ http
       const { pipe } = renderToPipeableStream(
         <html lang="en">
           <head>
+            <title>My App</title>
+            <meta name="description" content="My App description" />
             <meta charSet="UTF-8" />
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    {
+                      "@type": "ListItem",
+                      position: 1,
+                      item: "https://www.a-ha.io",
+                      name: "아하",
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 2,
+                      item: "https://www.a-ha.io/topic?categoryType=expert",
+                      name: "토픽 | 전문가 답변",
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 3,
+                      item: "https://www.a-ha.io/topic/고민상담/회사생활",
+                      name: "회사 생활",
+                    },
+                  ],
+                }),
+              }}
+            />
           </head>
           <body>
             <div id="app">
